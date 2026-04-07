@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>挑選紙紮｜虛擬燒紙</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="select">
+    <div class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-name">虛擬燒紙</div>
+            <div class="brand-sub">紙紮 · 記念 · 影像化焚化</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主選單">
+          <a class="nav-link" href="./index.html">主頁</a>
+          <a class="nav-link" href="./select.html">挑選紙紮</a>
+          <a class="nav-link" href="./checkout.html">下單結算 <span class="cart-badge" data-cart-badge>0</span></a>
+        </nav>
+      </header>
+
+      <main class="main" role="main">
+        <div class="route-root">
+          <section class="page">
+            <div class="page-head">
+              <div>
+                <h1 class="page-title">挑選紙紮品</h1>
+                <p class="page-desc">請先設定每款產品數量，再加入購物車；完成後前往結算頁進行「心意傳輸」。</p>
+              </div>
+              <div class="page-actions">
+                <a class="btn primary" href="./checkout.html">前往結算</a>
+              </div>
+            </div>
+            <div class="layout-2">
+              <section class="card">
+                <div class="card-head">
+                  <h2 class="card-title">紙紮品目錄</h2>
+                  <div class="card-sub muted">可先用加減設定數量，再加入購物車</div>
+                </div>
+                <div class="grid" data-items-grid></div>
+              </section>
+              <aside class="card sticky">
+                <div class="card-head">
+                  <h2 class="card-title">購物車</h2>
+                  <div class="card-sub muted">確認下單前，可在此調整數量</div>
+                </div>
+                <div class="selected" data-selected></div>
+                <div class="card-actions">
+                  <button class="btn ghost" type="button" data-clear>清空</button>
+                  <a class="btn primary" href="./checkout.html">結算</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span>© <span id="year"></span> 虛擬燒紙（多頁版）</span>
+        </div>
+      </footer>
+    </div>
+    <script src="./multipage.js"></script>
+  </body>
+</html>
+

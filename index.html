@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>虛擬燒紙｜紙紮藝術呈現</title>
+    <meta
+      name="description"
+      content="以虛擬燒紙的方式呈現紙紮藝術：挑選紙紮品、瀏覽最新上架套餐，並以視覺化方式完成「焚化」。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-name">虛擬燒紙</div>
+            <div class="brand-sub">紙紮 · 記念 · 影像化焚化</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主選單">
+          <a class="nav-link" href="./index.html">主頁</a>
+          <a class="nav-link" href="./select.html">挑選紙紮</a>
+          <a class="nav-link" href="./checkout.html">下單結算 <span class="cart-badge" data-cart-badge>0</span></a>
+          <a class="nav-link" href="./index.html#/burn">焚化呈現</a>
+        </nav>
+      </header>
+
+      <main class="main" role="main">
+        <div id="route-root" class="route-root" aria-live="polite"></div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span>© <span id="year"></span> 虛擬燒紙（概念原型）</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a class="footer-link" href="#/burn">立即體驗焚化視覺</a>
+        </div>
+      </footer>
+    </div>
+
+    <template id="tpl-home">
+      <section class="hero">
+        <div class="hero-left">
+          <h1 class="hero-title">以「虛擬燒紙」呈現紙紮的藝術性</h1>
+          <p class="hero-desc">
+            透過光、煙、火的抽象視覺，把「紙」由存在推向消散；同時保留你所選擇的紙紮品與套餐記錄。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="./select.html" data-testid="enter-select">點擊進入挑選入口</a>
+            <a class="btn ghost" href="#/burn">直接觀看焚化呈現</a>
+          </div>
+
+          <div class="callouts">
+            <div class="callout">
+              <div class="callout-title">挑選</div>
+              <div class="callout-desc">由紙紮品、套餐中選擇欲焚化內容</div>
+            </div>
+            <div class="callout">
+              <div class="callout-title">呈現</div>
+              <div class="callout-desc">以視覺化焚化動畫回應你的選擇</div>
+            </div>
+            <div class="callout">
+              <div class="callout-title">保留</div>
+              <div class="callout-desc">以清單形式保存「已選」紀錄</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="art-card">
+            <div class="art-card-top">
+              <div class="pill">ART MODE</div>
+              <div class="art-hint">提示：按住滑鼠／觸控可加強火勢</div>
+            </div>
+            <canvas id="home-canvas" class="mini-canvas" width="560" height="420"></canvas>
+            <div class="art-card-bottom">
+              <span class="muted">此為概念性視覺原型，可按需替換為更寫實或更抽象之呈現。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">最新上架 · 紙紮套餐</h2>
+          <div class="section-actions">
+            <button class="icon-btn" type="button" data-carousel-prev aria-label="向左">‹</button>
+            <button class="icon-btn" type="button" data-carousel-next aria-label="向右">›</button>
+          </div>
+        </div>
+        <div class="carousel" data-carousel>
+          <div class="carousel-track" data-carousel-track></div>
+        </div>
+        <div class="section-foot muted">
+          支援左右滑動（手機）或滾輪水平移動（桌面觸控板）。
+        </div>
+      </section>
+    </template>
+
+    <template id="tpl-select">
+      <section class="page">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">挑選紙紮品</h1>
+            <p class="page-desc">請先設定每款產品數量，再加入購物車；完成後前往結算頁進行「心意傳輸」。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn primary" href="./index.html#/checkout">前往結算</a>
+          </div>
+        </div>
+
+        <div class="layout-2">
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">紙紮品目錄</h2>
+              <div class="card-sub muted">可先用加減設定數量，再加入購物車</div>
+            </div>
+            <div class="grid" data-items-grid></div>
+          </section>
+
+          <aside class="card sticky">
+            <div class="card-head">
+              <h2 class="card-title">購物車</h2>
+              <div class="card-sub muted">確認下單前，可在此調整數量</div>
+            </div>
+            <div class="selected" data-selected></div>
+            <div class="card-actions">
+              <button class="btn ghost" type="button" data-clear>清空</button>
+              <a class="btn primary" href="./index.html#/checkout">結算</a>
+            </div>
+          </aside>
+        </div>
+
+        <section class="section compact">
+          <div class="section-head">
+            <h2 class="section-title">最新上架 · 套餐（可左右滑動）</h2>
+            <div class="section-actions">
+              <button class="icon-btn" type="button" data-carousel-prev aria-label="向左">‹</button>
+              <button class="icon-btn" type="button" data-carousel-next aria-label="向右">›</button>
+            </div>
+          </div>
+          <div class="carousel" data-carousel>
+            <div class="carousel-track" data-carousel-track></div>
+          </div>
+        </section>
+      </section>
+    </template>
+
+    <template id="tpl-checkout">
+      <section class="page">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">下單結算</h1>
+            <p class="page-desc">請再次確認購物車內容。下滑後可啟動「心意傳輸」。</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn ghost" href="#/select">返回挑選</a>
+          </div>
+        </div>
+
+        <section class="card checkout-card">
+          <div class="card-head">
+            <h2 class="card-title">購物車明細</h2>
+            <div class="card-sub muted">以下為本次下單項目</div>
+          </div>
+          <div class="selected" data-checkout-list></div>
+          <div class="checkout-total" data-checkout-total></div>
+        </section>
+
+        <section class="checkout-action-zone">
+          <div class="confirm-line">確認送達以上物品給您牽掛之人嗎？</div>
+          <button class="btn primary transmit-btn" type="button" data-transmit>心意傳輸</button>
+
+          <div class="transmit-stage" data-transmit-stage>
+            <div class="paper-man-wrap" data-paper-wrap aria-hidden="true">
+              <canvas class="paper-man-canvas" width="220" height="220" data-paper-canvas></canvas>
+            </div>
+            <div class="transmit-result" data-transmit-result>心意已達，思念已至</div>
+          </div>
+        </section>
+      </section>
+    </template>
+
+    <template id="tpl-burn">
+      <section class="page">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">焚化呈現</h1>
+            <p class="page-desc">
+              以抽象的火焰、灰燼與煙霧呈現「紙」的消散。你可在左側調整強度，或回到挑選頁更新清單。
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="btn ghost" href="#/select">返回挑選</a>
+            <button class="btn primary" type="button" data-restart>重新開始</button>
+          </div>
+        </div>
+
+        <div class="burn-layout">
+          <aside class="card">
+            <div class="card-head">
+              <h2 class="card-title">控制</h2>
+              <div class="card-sub muted">按住滑鼠／觸控可暫時提高火勢</div>
+            </div>
+
+            <div class="form">
+              <label class="field">
+                <span class="label">火勢強度</span>
+                <input type="range" min="0.2" max="2.5" step="0.05" value="1.0" data-intensity />
+              </label>
+              <label class="field">
+                <span class="label">煙霧密度</span>
+                <input type="range" min="0" max="1" step="0.01" value="0.35" data-smoke />
+              </label>
+              <label class="field">
+                <span class="label">灰燼量</span>
+                <input type="range" min="0" max="1" step="0.01" value="0.45" data-ash />
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head">
+              <h2 class="card-title">已選清單</h2>
+              <div class="card-sub muted">焚化文本將取自此清單</div>
+            </div>
+            <div class="selected" data-selected></div>
+          </aside>
+
+          <section class="card burn-stage">
+            <div class="burn-top">
+              <div class="pill">BURN VIEW</div>
+              <div class="status-wrap">
+                <div class="phase-badge" data-phase>點火</div>
+                <div class="muted" data-status>準備就緒</div>
+              </div>
+            </div>
+            <canvas id="burn-canvas" class="burn-canvas" width="1100" height="680"></canvas>
+            <div class="burn-bottom">
+              <div class="muted">提示：如要更貼近「焚化」意象，可替換為紙張邊緣燃燒遮罩／音效／更具儀式感的 UI。</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

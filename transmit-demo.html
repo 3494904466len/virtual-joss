@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>心意傳輸動畫測試｜虛擬燒紙</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-text">
+            <div class="brand-name">虛擬燒紙</div>
+            <div class="brand-sub">動畫測試版</div>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主選單">
+          <a class="nav-link" href="./select.html">返回挑選</a>
+          <a class="nav-link" href="./checkout.html">返回結算</a>
+        </nav>
+      </header>
+
+      <main class="main" role="main">
+        <div class="route-root">
+          <section class="checkout-action-zone" style="min-height:70vh;">
+            <div class="confirm-line" style="margin-top:20px;">心意傳輸動畫（自動播放）</div>
+            <button class="btn primary transmit-btn" type="button" data-transmit>心意傳輸</button>
+
+            <div class="transmit-stage">
+              <div class="paper-man-wrap" data-paper-wrap aria-hidden="true">
+                <canvas class="paper-man-canvas" width="220" height="220" data-paper-canvas></canvas>
+              </div>
+              <div class="transmit-result" data-transmit-result>心意已達，思念已至</div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span>© <span id="year"></span> 虛擬燒紙（動畫測試版）</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./multipage.js"></script>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        // 對齊你的需求：盡快給你看到動畫效果
+        if (window.playTransmissionAnimationFromUI) {
+          window.playTransmissionAnimationFromUI();
+        }
+      });
+    </script>
+  </body>
+</html>
+
